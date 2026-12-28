@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#151419">
+  <title>Muzi-ke · Admin Review</title>
+  <style>
+    :root{color-scheme:dark;--bg:#111015;--panel:#1b1920;--line:#39343f;--gold:#f4c35d;--muted:#aaa4b2;--text:#f7f3eb}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,sans-serif}
+    header{padding:24px max(18px,calc((100vw - 1050px)/2));border-bottom:1px solid var(--line);background:#17151b}
+    .eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.13em}h1{margin:5px 0;font-size:clamp(25px,4vw,36px)}p{color:var(--muted)}main{max-width:1050px;margin:25px auto;padding:0 18px}
+    .notice{padding:15px 17px;border:1px solid #725b2b;background:#282116;border-radius:12px;margin-bottom:20px}.notice strong{color:#ffdc91}
+    .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}.stat,.panel{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:17px}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:28px;color:var(--gold)}
+    .panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.pill{border:1px solid #6b5325;color:#ffdc91;border-radius:99px;padding:4px 9px;font-size:12px}
+    .empty{border:1px dashed #4a4451;border-radius:10px;padding:24px;text-align:center;color:var(--muted);margin-top:14px}
+    button,a{display:inline-block;border:1px solid var(--line);border-radius:9px;padding:10px 13px;background:#26232b;color:var(--text);text-decoration:none;font-weight:700;font-size:13px}button:disabled{opacity:.45;cursor:not-allowed}
+    .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.small{font-size:12px}.footer{margin-top:24px;color:var(--muted);font-size:12px}
+    @media(max-width:520px){.stats{grid-template-columns:1fr}.stat{padding:12px}.stat strong{font-size:23px}}
+  </style>
+</head>
+<body>
+<header><div class="eyebrow">MUZI-KE · CREATOR SERVICES</div><h1>Release moderation</h1><p style="margin:0">Review queue interface preview</p></header>
+<main>
+  <div class="notice"><strong>Preview only — moderation is not connected yet.</strong><br>
+    This page does not approve, reject, or publish releases. Those actions must be implemented through a trusted backend and restricted to administrators verified with Firebase custom claims. Do not use a hidden button or client-side role field as access control.</div>
+  <section class="stats" aria-label="Queue summary">
+    <div class="stat"><span>Pending review</span><strong>—</strong></div>
+    <div class="stat"><span>Approved</span><strong>—</strong></div>
+    <div class="stat"><span>Rejected</span><strong>—</strong></div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><div><h2 style="margin:0">Submission queue</h2><p style="margin:5px 0 0">Release records will appear here after admin authentication and server-side access checks are connected.</p></div><span class="pill">Backend required</span></div>
+    <div class="empty"><strong>No live queue connected</strong><br><span class="small">No release records are being loaded or changed by this preview page.</span></div>
+    <div class="row"><button type="button" disabled>Approve release</button><button type="button" disabled>Reject release</button><a href="./">Open Muzi-ke demo</a></div>
+  </section>
+  <p class="footer">Billing remains disabled. This preview is a static interface and does not read creator data or modify Firestore.</p>
+</main>
+</body>
+</html>
