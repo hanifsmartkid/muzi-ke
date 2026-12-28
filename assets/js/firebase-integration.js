@@ -119,6 +119,16 @@
   $("#mf-upload").addEventListener("click",()=>saveRelease(true));
   $("#mf-refresh").addEventListener("click",()=>loadReleases());
   $("#mf-release-search").addEventListener("input",()=>renderReleases());
+  $("#mf-releases").addEventListener("click",event=>{
+    const button=event.target.closest("[data-detail-target]");
+    if(!button)return;
+    const details=$("#"+button.dataset.detailTarget);
+    if(!details)return;
+    const open=details.hidden;
+    details.hidden=!open;
+    button.setAttribute("aria-expanded",String(open));
+    button.textContent=open?"Hide release details":"View release details";
+  });
 
   function releaseValues() {
     return {
@@ -188,7 +198,8 @@
       const statusValue=String(d.status||"pending_review");
       const date=d.createdAt&&typeof d.createdAt.toDate==="function"?d.createdAt.toDate().toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}):"Date unavailable";
       const media=d.mediaUrl?'<small><a href="'+esc(d.mediaUrl)+'" target="_blank" rel="noopener noreferrer">Open uploaded file</a></small>':'<small>No media uploaded · metadata only</small>';
-      return '<div class="mf-release"><div class="mf-release-top"><strong>'+esc(d.title||"Untitled release")+'</strong><span class="mf-badge '+esc(statusValue)+'">'+esc(statusValue.replace(/_/g," "))+'</span></div><small>'+esc(d.artist||"Unknown creator")+' · '+esc(d.type||"content")+(d.genre?" · "+esc(d.genre):"")+'</small><small>Submitted: '+esc(date)+'</small>'+media+'</div>';
+      const detailsId="mf-detail-"+String(d.id).replace(/[^a-zA-Z0-9_-]/g,"");
+      return '<div class="mf-release"><div class="mf-release-top"><strong>'+esc(d.title||"Untitled release")+'</strong><span class="mf-badge '+esc(statusValue)+'">'+esc(statusValue.replace(/_/g," "))+'</span></div><small>'+esc(d.artist||"Unknown creator")+' · '+esc(d.type||"content")+(d.genre?" · "+esc(d.genre):"")+'</small><small>Submitted: '+esc(date)+'</small>'+media+'<button type="button" class="mf-detail-toggle" data-detail-target="'+esc(detailsId)+'" aria-expanded="false">View release details</button><div class="mf-detail" id="'+esc(detailsId)+'" hidden><strong>Description</strong><p>'+(d.description?esc(d.description):"No description provided.")+'</p><strong>Submission status</strong><p>'+esc(statusValue.replace(/_/g," "))+'</p><strong>File details</strong><p>'+(d.originalFileName?esc(d.originalFileName):"No uploaded file")+(d.fileSize?" · "+(d.fileSize/1024/1024).toFixed(2)+" MB":"")+'</p><strong>Record ID</strong><p>'+esc(d.id)+'</p></div></div>';
     }).join("");
   }
   async function loadReleases() {
