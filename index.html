@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0f">
+  <meta name="description" content="Muzi-ke — discover Kenyan music, videos, Shorts and emerging creators.">
+  <title>Muzi-ke — Feel the sound of home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="Muzi-ke home"><span class="brand-mark">M<span>♪</span></span><span>muzi<span class="brand-ke">-ke</span></span></a>
+      <div class="side-label">DISCOVER</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="home"><span>⌂</span> Home</button>
+        <button class="nav-link" data-view="music"><span>♫</span> Music</button>
+        <button class="nav-link" data-view="videos"><span>▻</span> Videos</button>
+        <button class="nav-link" data-view="shorts"><span>▥</span> Shorts <span class="new-dot"></span></button>
+        <button class="nav-link" data-view="creators"><span>✳</span> Creators</button>
+      </nav>
+      <div class="side-label your-library">YOUR SPACE</div>
+      <nav class="main-nav">
+        <button class="nav-link" data-view="liked"><span>♡</span> Liked tracks</button>
+        <button class="nav-link" data-view="history"><span>◷</span> History</button>
+        <button class="nav-link" data-view="creator"><span>↗</span> Creator hub</button>
+      </nav>
+      <div class="sidebar-promo">
+        <div class="promo-icon">✦</div>
+        <strong>Your sound.<br> Your stage.</strong>
+        <p>Build your audience and get your music heard.</p>
+        <button class="button button-gold button-small" data-view="creator">Explore creator hub <span>↗</span></button>
+      </div>
+      <div class="sidebar-foot"><span class="live-indicator"></span> Made for the 254 <span class="flag">🇰🇪</span></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menuToggle" aria-label="Open menu">☰</button>
+        <div class="breadcrumbs"><span>Explore</span><span class="crumb-slash">/</span><strong id="crumbCurrent">For you</strong></div>
+        <form class="search" id="searchForm" role="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search songs, artists, videos..." aria-label="Search Muzi-ke"><kbd>↵</kbd></form>
+        <button class="upload-button" data-view="creator"><span>＋</span> <span>Upload</span></button>
+        <button class="avatar" id="profileButton" title="Demo profile">H</button>
+      </header>
+
+      <div class="page-content">
+        <section class="view active" id="view-home">
+          <div class="hero">
+            <div class="hero-copy">
+              <div class="eyebrow"><span class="eyebrow-line"></span> THE SOUND OF KENYA</div>
+              <h1>Your culture.<br>Your <span>soundtrack.</span></h1>
+              <p>From the streets of Nairobi to the coast of Mombasa — discover the music, videos and creators moving Kenya.</p>
+              <div class="hero-actions"><button class="button button-gold" data-view="music">Explore music <span>↗</span></button><button class="button button-ghost" data-view="shorts"><span class="play-mini">▶</span> Watch Shorts</button></div>
+              <div class="hero-social-proof"><div class="mini-avatars"><i>🎤</i><i>🎧</i><i>🎬</i></div><span><b>Local talent.</b> A whole new wave.</span></div>
+            </div>
+            <div class="hero-art" aria-label="Abstract music artwork">
+              <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+              <div class="art-disc"><div class="disc-groove"></div><div class="disc-label">M<span>♪</span></div></div>
+              <div class="floating-tag tag-top"><span class="equalizer"><i></i><i></i><i></i><i></i></span> NEW SOUND</div>
+              <div class="floating-tag tag-bottom"><span class="tag-star">✦</span> 254 VIBES ONLY</div>
+              <div class="art-spark spark-one">✳</div><div class="art-spark spark-two">✦</div>
+            </div>
+            <div class="hero-index"><span>01</span><span class="index-line"></span><span>DISCOVER WHAT'S NEXT</span></div>
+          </div>
+
+          <div class="section-heading"><div><div class="eyebrow">HANDPICKED FOR YOU</div><h2>Trending <span>right now</span></h2></div><button class="text-link" data-view="music">See all <span>→</span></button></div>
+          <div class="filter-row"><button class="chip active" data-filter="All">All</button><button class="chip" data-filter="Gengetone">Gengetone</button><button class="chip" data-filter="Afropop">Afropop</button><button class="chip" data-filter="Gospel">Gospel</button><button class="chip" data-filter="Hip-hop">Hip-hop</button><button class="chip" data-filter="Bongo">Bongo</button></div>
+          <div class="track-grid" id="trendingGrid"></div>
+
+          <div class="section-heading section-heading-spaced"><div><div class="eyebrow">PRESS PLAY, STAY AWHILE</div><h2>Made to <span>watch</span></h2></div><button class="text-link" data-view="videos">Explore videos <span>→</span></button></div>
+          <div class="video-grid" id="videoGrid"></div>
+
+          <div class="creator-banner"><div class="creator-banner-icon">✦</div><div><div class="eyebrow">FOR THE NEXT BIG THING</div><h2>Your talent deserves <span>the spotlight.</span></h2><p>Start building your creator presence on Muzi-ke.</p></div><button class="button button-gold" data-view="creator">Enter Creator Hub <span>↗</span></button></div>
+        </section>
+
+        <section class="view" id="view-music">
+          <div class="page-title-row"><div><div class="eyebrow">YOUR NEXT REPEAT</div><h1>Music <span>for the moment.</span></h1><p class="page-subtitle">Find your new favourite sound, straight from the 254 and beyond.</p></div></div>
+          <div class="filter-row"><button class="chip active" data-filter="All">All sounds</button><button class="chip" data-filter="Gengetone">Gengetone</button><button class="chip" data-filter="Afropop">Afropop</button><button class="chip" data-filter="Gospel">Gospel</button><button class="chip" data-filter="Hip-hop">Hip-hop</button><button class="chip" data-filter="Bongo">Bongo</button></div>
+          <div class="track-grid" id="musicGrid"></div>
+        </section>
+
+        <section class="view" id="view-videos">
+          <div class="eyebrow">BIG SCREENS, BIG FEELINGS</div><h1>Watch <span>something good.</span></h1><p class="page-subtitle">Music videos, culture, stories and the people shaping the scene.</p>
+          <div class="video-grid video-grid-large" id="allVideoGrid"></div>
+        </section>
+
+        <section class="view" id="view-shorts">
+          <div class="eyebrow">QUICK HITS. BIG ENERGY.</div><h1>Scroll into <span>the vibe.</span></h1><p class="page-subtitle">A demo Shorts feed — tap a card to preview its details.</p>
+          <div class="shorts-grid" id="shortsGrid"></div>
+        </section>
+
+        <section class="view" id="view-creators">
+          <div class="eyebrow">MEET THE MOVEMENT</div><h1>Creators to <span>know.</span></h1><p class="page-subtitle">Discover the voices, artists and storytellers of the 254.</p>
+          <div class="creator-grid" id="creatorGrid"></div>
+        </section>
+
+        <section class="view" id="view-liked">
+          <div class="eyebrow">YOUR PERSONAL COLLECTION</div><h1>Liked <span>tracks.</span></h1><p class="page-subtitle">Songs you have liked in this demo appear here.</p><div class="track-grid" id="likedGrid"></div><p class="empty-state" id="likedEmpty">No liked tracks yet. Tap the heart on a track to save it here.</p>
+        </section>
+
+        <section class="view" id="view-history">
+          <div class="eyebrow">PICK UP WHERE YOU LEFT OFF</div><h1>Recently <span>played.</span></h1><p class="page-subtitle">Your listening activity for this browser session.</p><div class="track-grid" id="historyGrid"></div><p class="empty-state" id="historyEmpty">Nothing played yet. Pick a track and press play.</p>
+        </section>
+
+        <section class="view" id="view-creator">
+          <div class="eyebrow">YOUR CREATIVE CAREER STARTS HERE</div><h1>Creator <span>Hub.</span></h1><p class="page-subtitle">A preview of the tools Muzi-ke aims to offer Kenyan artists and video creators.</p>
+          <div class="creator-welcome"><div><span class="welcome-pill">DEMO WORKSPACE</span><h2>Make your next move.</h2><p>Build a profile, plan releases and learn what you need before publishing for real.</p></div><div class="welcome-glyph">M<span>♪</span></div></div>
+          <div class="hub-grid"><article class="hub-card"><span class="hub-icon">▧</span><h3>Creator profile</h3><p>Showcase your bio, links, releases and creative identity.</p><button class="text-link" id="editProfile">Edit demo profile →</button></article><article class="hub-card"><span class="hub-icon">↑</span><h3>Publish content</h3><p>Plan a release for a song, music video or vertical Short.</p><button class="text-link" id="planUpload">Plan a release →</button></article><article class="hub-card"><span class="hub-icon">◉</span><h3>Audience insights</h3><p>Understand views, engagement and audience growth once analytics are connected.</p><span class="coming-soon">BACKEND REQUIRED</span></article><article class="hub-card"><span class="hub-icon">KSh</span><h3>Monetisation</h3><p>Future creator earnings depend on verified usage, rights and platform agreements.</p><span class="coming-soon">NOT LIVE YET</span></article></div>
+          <div class="notice"><span>ⓘ</span><p><strong>Important:</strong> this is a front-end prototype. Uploads, accounts, royalty tracking and M-Pesa payments are not connected. No real earnings are calculated or paid from this demo.</p></div>
+        </section>
+      </div>
+      <footer class="site-footer"><span>© 2026 Muzi-ke</span><span>Celebrating sound from the 254 <b>🇰🇪</b></span><button id="aboutButton">About this demo</button></footer>
+    </main>
+  </div>
+
+  <div class="mini-player" id="miniPlayer" aria-live="polite"><div class="player-track"><div class="player-cover" id="playerCover">♫</div><div><strong id="playerTitle">Choose a track</strong><span id="playerArtist">Muzi-ke demo player</span></div><button class="player-heart" id="playerHeart" aria-label="Like current track">♡</button></div><div class="player-controls"><button id="prevTrack" aria-label="Previous track">|◀</button><button class="main-play" id="playPause" aria-label="Play or pause">▶</button><button id="nextTrack" aria-label="Next track">▶|</button></div><div class="player-progress"><span id="currentTime">0:00</span><div class="progress-rail"><div id="progressFill"></div></div><span id="durationTime">Demo</span></div><button class="player-close" id="closePlayer" aria-label="Close player">×</button></div>
+  <div class="toast" id="toast" role="status"></div>
+  <dialog id="infoDialog"><button class="dialog-close" id="closeDialog" aria-label="Close dialog">×</button><div class="eyebrow">MUZI-KE · PROTOTYPE</div><h2 id="dialogTitle">About Muzi-ke</h2><p id="dialogBody">This interactive website is a concept demo. The tracks, creators, stats and interactions are sample content, not real catalog listings or payouts.</p><button class="button button-gold" id="dialogOkay">Got it</button></dialog>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
