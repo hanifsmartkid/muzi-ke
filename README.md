@@ -66,3 +66,7 @@ README.md
 ## License
 
 No license has been added yet. Until a license is added, normal copyright restrictions apply to this source. If you plan to open-source the project, choose a license intentionally.
+
+## Next-stage backend setup
+
+See [`docs/ACCOUNTS_AND_UPLOADS_SETUP.md`](docs/ACCOUNTS_AND_UPLOADS_SETUP.md) for the recommended Firebase Authentication, Firestore and Storage setup, plus starter security rules. Backend services are not connected yet; the current Creator Studio remains browser-local.
