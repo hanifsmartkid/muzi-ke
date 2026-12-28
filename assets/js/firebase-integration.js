@@ -23,7 +23,7 @@
     .mf-panel label{display:block;margin:10px 0 5px;font-size:11px;color:#c8c3b8}.mf-panel input,.mf-panel select,.mf-panel textarea{box-sizing:border-box;width:100%;padding:10px;border:1px solid #3b3841;border-radius:8px;background:#0e0d11;color:#fff;font:inherit;font-size:12px}
     .mf-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.mf-actions button,.mf-panel button{border:1px solid #49434a;background:#252229;color:#eee;border-radius:8px;padding:9px 11px;font-size:11px;font-weight:700}.mf-actions .mf-primary{background:#f4c35d;color:#17130a;border-color:#f4c35d}
     .mf-close{float:right;font-size:20px!important;padding:3px 8px!important}.mf-status{margin-top:12px;padding:10px;border-radius:8px;background:#222027;color:#d9d4ca;font-size:11px;overflow-wrap:anywhere}.mf-status[data-kind="error"]{border:1px solid #874747;color:#ffb5b5}.mf-status[data-kind="ok"]{border:1px solid #426c4c;color:#b8edc4}
-    .mf-hidden{display:none!important}.mf-release{padding:9px 0;border-bottom:1px solid #302d35;font-size:11px}.mf-release small{display:block;color:#aaa;margin-top:4px;overflow-wrap:anywhere}
+    .mf-hidden{display:none!important}.mf-dashboard{margin-top:10px}.mf-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}.mf-stat{background:#211f25;border:1px solid #37323c;border-radius:9px;padding:9px 7px}.mf-stat strong{display:block;font-size:18px;color:#f4c35d}.mf-stat span{display:block;font-size:10px;color:#aaa;margin-top:3px}.mf-tools{display:flex;gap:7px;margin:10px 0}.mf-tools input{flex:1;min-width:0}.mf-release{padding:11px 0;border-bottom:1px solid #302d35;font-size:12px}.mf-release small{display:block;color:#aaa;margin-top:5px;overflow-wrap:anywhere}.mf-release-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.mf-badge{display:inline-block;border-radius:20px;padding:4px 7px;font-size:9px;font-weight:700;background:#343039;color:#e6dfd4;white-space:nowrap}.mf-badge.pending_review{background:#49391d;color:#ffd785}.mf-badge.approved{background:#1f4430;color:#b8edc4}.mf-badge.rejected{background:#4a2828;color:#ffb5b5}.mf-empty{padding:12px;border:1px dashed #48414c;border-radius:9px;color:#aaa;font-size:11px}.mf-note{font-size:10px;color:#8f8995}
     @media(max-width:520px){.mf-launch{right:10px;bottom:151px}.mf-panel{right:8px;bottom:198px;width:calc(100vw - 16px)}}
   `;
   document.head.appendChild(style);
@@ -53,7 +53,7 @@
       <div class="mf-actions"><button class="mf-primary" id="mf-save" type="submit">Save release details</button><button type="button" id="mf-upload">Upload file + save</button></div>
     </form>
     <div id="mf-status" class="mf-status" role="status">Connecting to Firebase…</div>
-    <h3 style="font-size:12px;color:#f4c35d;margin:16px 0 6px">Your saved releases</h3><div id="mf-releases"><p>Sign in to view your release records.</p></div>
+    <div class="mf-dashboard"><h3 style="font-size:12px;color:#f4c35d;margin:16px 0 6px">Creator dashboard</h3><div class="mf-stats"><div class="mf-stat"><strong id="mf-count-total">—</strong><span>Total releases</span></div><div class="mf-stat"><strong id="mf-count-pending">—</strong><span>Pending review</span></div><div class="mf-stat"><strong id="mf-count-ready">—</strong><span>With media</span></div></div><div class="mf-tools"><input id="mf-release-search" type="search" placeholder="Search your releases…" aria-label="Search saved releases"><button type="button" id="mf-refresh">Refresh</button></div><div id="mf-releases"><p class="mf-empty">Sign in to view your release records.</p></div><p class="mf-note">Release records are private to your account. Media uploads remain unavailable until Storage is configured.</p></div>
     <p style="font-size:10px;color:#777">Firebase setup required: enable Email/Password Authentication, create Firestore and Storage, deploy reviewed rules, and authorize the GitHub Pages domain. Never upload private service-account keys.</p>
   `;
   document.body.append(launch, panel);
@@ -69,7 +69,7 @@
       const s=document.createElement("script");s.src=url;s.async=false;s.dataset.firebaseSrc=url;s.onload=resolve;s.onerror=()=>reject(new Error("Could not load Firebase SDK: "+url));document.head.appendChild(s);
     })),Promise.resolve());
   }
-  let auth=null, db=null, storage=null, currentUser=null, sdkReady=false;
+  let auth=null, db=null, storage=null, currentUser=null, sdkReady=false, cachedReleases=[];
   const sdkVersion="10.14.1";
   async function init() {
     try {
@@ -87,8 +87,9 @@
         $("#mf-user").classList.toggle("mf-hidden",!user);
         $("#mf-user-label").textContent=user?"Signed in as "+user.email:"";
         $("#mf-releases").innerHTML=user?"<p>Loading your releases…</p>":"<p>Sign in to view your release records.</p>";
+        cachedReleases=[]; renderReleases();
         if(user){await loadReleases();}
-        status(user?"Signed in. You can save release details.":"Firebase connected. Sign in or create an account.","ok");
+        status(user?"Signed in. Your creator dashboard is ready.":"Firebase connected. Sign in or create an account.","ok");
       });
       status("Firebase SDK loaded. Checking account status…","ok");
     } catch(error) {
@@ -116,6 +117,8 @@
   $("#mf-signout").addEventListener("click",async()=>{try{await auth.signOut();status("Signed out.","ok")}catch(e){status(e.message,"error")}});
   $("#mf-release-form").addEventListener("submit",async e=>{e.preventDefault();await saveRelease(false)});
   $("#mf-upload").addEventListener("click",()=>saveRelease(true));
+  $("#mf-refresh").addEventListener("click",()=>loadReleases());
+  $("#mf-release-search").addEventListener("input",()=>renderReleases());
 
   function releaseValues() {
     return {
@@ -168,19 +171,42 @@
       status("Could not save the release. Check Firestore/Storage setup and security rules. "+error.message,"error");
     }
   }
+  function renderReleases() {
+    const el=$("#mf-releases");
+    const total=cachedReleases.length;
+    const pending=cachedReleases.filter(d=>(d.status||"pending_review")==="pending_review").length;
+    const withMedia=cachedReleases.filter(d=>!!d.mediaUrl).length;
+    $("#mf-count-total").textContent=String(total);
+    $("#mf-count-pending").textContent=String(pending);
+    $("#mf-count-ready").textContent=String(withMedia);
+    const q=$("#mf-release-search").value.trim().toLowerCase();
+    const filtered=cachedReleases.filter(d=>[d.title,d.artist,d.genre,d.type,d.status].some(v=>String(v||"").toLowerCase().includes(q)));
+    if(!currentUser){el.innerHTML='<p class="mf-empty">Sign in to view your release records.</p>';return;}
+    if(!total){el.innerHTML='<p class="mf-empty">No saved releases yet. Use the form above to plan your first release.</p>';return;}
+    if(!filtered.length){el.innerHTML='<p class="mf-empty">No releases match your search.</p>';return;}
+    el.innerHTML=filtered.map(d=>{
+      const statusValue=String(d.status||"pending_review");
+      const date=d.createdAt&&typeof d.createdAt.toDate==="function"?d.createdAt.toDate().toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}):"Date unavailable";
+      const media=d.mediaUrl?'<small><a href="'+esc(d.mediaUrl)+'" target="_blank" rel="noopener noreferrer">Open uploaded file</a></small>':'<small>No media uploaded · metadata only</small>';
+      return '<div class="mf-release"><div class="mf-release-top"><strong>'+esc(d.title||"Untitled release")+'</strong><span class="mf-badge '+esc(statusValue)+'">'+esc(statusValue.replace(/_/g," "))+'</span></div><small>'+esc(d.artist||"Unknown creator")+' · '+esc(d.type||"content")+(d.genre?" · "+esc(d.genre):"")+'</small><small>Submitted: '+esc(date)+'</small>'+media+'</div>';
+    }).join("");
+  }
   async function loadReleases() {
-    if(!currentUser||!db)return;
+    if(!currentUser||!db){cachedReleases=[];renderReleases();return;}
+    $("#mf-releases").innerHTML='<p class="mf-empty">Loading your releases…</p>';
     try {
-      const snap=await db.collection("releases").where("ownerUid","==",currentUser.uid).limit(30).get();
-      const el=$("#mf-releases");
-      if(snap.empty){el.innerHTML="<p>No release records yet.</p>";return;}
-      el.innerHTML=snap.docs.map(doc=>{
-        const d=doc.data();
-        return '<div class="mf-release"><strong>'+esc(d.title)+'</strong><small>'+esc(d.artist)+' · '+esc(d.type)+' · '+esc(d.status||"pending_review")+'</small>'+(d.mediaUrl?'<small><a href="'+esc(d.mediaUrl)+'" target="_blank" rel="noopener noreferrer">Open uploaded file</a></small>':"<small>Metadata only; no file uploaded</small>")+'</div>';
-      }).join("");
+      const snap=await db.collection("releases").where("ownerUid","==",currentUser.uid).limit(100).get();
+      cachedReleases=snap.docs.map(doc=>({id:doc.id,...doc.data()}));
+      cachedReleases.sort((a,b)=>{
+        const at=a.createdAt&&typeof a.createdAt.toMillis==="function"?a.createdAt.toMillis():0;
+        const bt=b.createdAt&&typeof b.createdAt.toMillis==="function"?b.createdAt.toMillis():0;
+        return bt-at;
+      });
+      renderReleases();
     } catch(error) {
       console.error("[Muzi-ke releases]",error);
-      $("#mf-releases").innerHTML="<p>Unable to load releases. Check your Firestore rules.</p>";
+      $("#mf-releases").innerHTML='<p class="mf-empty">Unable to load releases. Check your Firestore rules and connection.</p>';
+      status("Could not refresh your releases. "+error.message,"error");
     }
   }
   init();
