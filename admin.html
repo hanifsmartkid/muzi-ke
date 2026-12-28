@@ -11,19 +11,30 @@
     header{padding:24px max(18px,calc((100vw - 1050px)/2));border-bottom:1px solid var(--line);background:#17151b}
     .eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.13em}h1{margin:5px 0;font-size:clamp(25px,4vw,36px)}p{color:var(--muted)}main{max-width:1050px;margin:25px auto;padding:0 18px}
     .notice{padding:15px 17px;border:1px solid #725b2b;background:#282116;border-radius:12px;margin-bottom:20px}.notice strong{color:#ffdc91}
-    .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}.stat,.panel{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:17px}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:28px;color:var(--gold)}
+    .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}.stat,.panel{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:17px}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:28px;color:var(--gold)}.panel h2{font-size:20px}
     .panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.pill{border:1px solid #6b5325;color:#ffdc91;border-radius:99px;padding:4px 9px;font-size:12px}
     .empty{border:1px dashed #4a4451;border-radius:10px;padding:24px;text-align:center;color:var(--muted);margin-top:14px}
     button,a{display:inline-block;border:1px solid var(--line);border-radius:9px;padding:10px 13px;background:#26232b;color:var(--text);text-decoration:none;font-weight:700;font-size:13px}button:disabled{opacity:.45;cursor:not-allowed}
     .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.small{font-size:12px}.footer{margin-top:24px;color:var(--muted);font-size:12px}
+    ol{color:var(--muted);padding-left:22px}li{margin:8px 0}code{color:#ffdc91;overflow-wrap:anywhere}
     @media(max-width:520px){.stats{grid-template-columns:1fr}.stat{padding:12px}.stat strong{font-size:23px}}
   </style>
 </head>
 <body>
-<header><div class="eyebrow">MUZI-KE · CREATOR SERVICES</div><h1>Release moderation</h1><p style="margin:0">Review queue interface preview</p></header>
+<header><div class="eyebrow">MUZI-KE · CREATOR SERVICES</div><h1>Release moderation</h1><p style="margin:0">Administrator setup · existing Firebase account selected</p></header>
 <main>
   <div class="notice"><strong>Preview only — moderation is not connected yet.</strong><br>
-    This page does not approve, reject, or publish releases. Those actions must be implemented through a trusted backend and restricted to administrators verified with Firebase custom claims. Do not use a hidden button or client-side role field as access control.</div>
+    Your existing Muzi-ke Firebase login is the intended administrator identity, but administrator privileges have not been assigned or verified. This page does not approve, reject, or publish releases. Do not use a hidden button or client-side role field as access control.</div>
+  <section class="panel">
+    <div class="panel-head"><div><h2 style="margin:0">Administrator readiness</h2><p style="margin:5px 0 0">Complete these steps before turning on moderation.</p></div><span class="pill">Not activated</span></div>
+    <ol>
+      <li>Sign in with the existing account and confirm it is the account you control.</li>
+      <li>In Firebase Console → Authentication → Users, locate that account and copy its Firebase UID for your private setup notes.</li>
+      <li>Have a trusted backend administrator assign a Firebase custom claim such as <code>admin: true</code> to that exact UID using the Firebase Admin SDK. Do not put service-account keys in the website or repository.</li>
+      <li>Enforce the admin claim on backend/Firestore access and every moderation action; test signed-out, creator, and admin sessions.</li>
+    </ol>
+    <p class="small">No password, verification code, service-account key, or billing credential is needed on this page. See the <a href="https://github.com/hanifsmartkid/muzi-ke/blob/main/docs/EXISTING_ADMIN_ACCOUNT_SETUP.md">full setup guide</a>.</p>
+  </section>
   <section class="stats" aria-label="Queue summary">
     <div class="stat"><span>Pending review</span><strong>—</strong></div>
     <div class="stat"><span>Approved</span><strong>—</strong></div>
